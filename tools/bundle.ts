@@ -13,4 +13,5 @@ for (const [dir, title] of Object.entries(folders)) {
   }
 }
 files['使用说明.txt'] = readFileSync('使用说明.md');
+files['使用许可.txt'] = readFileSync('LICENSE');
 writeFileSync('dist/fbif-mascot.zip', zipSync(files, { level: 0, mtime: new Date(2026, 0, 1) }));

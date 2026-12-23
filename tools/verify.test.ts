@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
+import { unzipSync } from 'fflate';
 import { PNG } from 'pngjs';
 import { MOODS } from '../src/fbifMascot.js';
 import { gallery } from './gallery.js';
@@ -10,6 +11,14 @@ import { moods, variants } from './vectors.js';
 function files(dir: string) {
   return readdirSync('assets/' + dir).filter(f => !f.startsWith('.')).sort();
 }
+
+test('下载包包含仓库当前的完整使用许可和说明', () => {
+  const zip = unzipSync(readFileSync('dist/fbif-mascot.zip'), {
+    filter: file => file.name.endsWith('.txt'),
+  });
+  assert.ok(readFileSync('LICENSE').equals(zip['使用许可.txt']), '使用许可缺失或过期');
+  assert.ok(readFileSync('使用说明.md').equals(zip['使用说明.txt']), '使用说明缺失或过期');
+});
 
 test('无字图和飞书版同名，近景保留大图，飞书版符合这套表情的上传规格', () => {
   const names = files('characters');

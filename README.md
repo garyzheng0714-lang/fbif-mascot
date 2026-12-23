@@ -1,13 +1,13 @@
 # FBIF i 人素材库
 
+**仅限 FBIF 内部人员。使用前须获得 FBIF 明确授权，禁止商用和转授权。** 能访问仓库或下载文件不代表已获授权。请勿向未获授权者转发。
+
 <a href="assets/characters/02-收到.png"><img src="gallery/thumbs/02-收到.png" width="22%" alt="敬礼，收到"></a>
 <a href="assets/characters/07-稍等.png"><img src="gallery/thumbs/07-稍等.png" width="22%" alt="拿着沙漏，稍等"></a>
 <a href="assets/characters/22-学到了.png"><img src="gallery/thumbs/22-学到了.png" width="22%" alt="记笔记，学到了"></a>
 <a href="assets/characters/24-好耶.png"><img src="gallery/thumbs/24-好耶.png" width="22%" alt="举手欢呼，好耶"></a>
 
-**[下载全套素材](https://github.com/garyzheng0714-lang/fbif-mascot/releases/latest/download/fbif-mascot.zip)**　·　[使用说明](使用说明.md)
-
-仅限 FBIF 团队内部使用。请用有仓库访问权限的 GitHub 账号下载，勿将素材包、原图或代码转发给外部人员。
+**[下载全套素材](https://github.com/garyzheng0714-lang/fbif-mascot/releases/latest/download/fbif-mascot.zip)**　·　[使用许可](LICENSE)　·　[选图说明](使用说明.md)
 
 只要一张，点图进入原文件，再点右上角的下载按钮。需要自己配字，选无字版。
 
@@ -25,6 +25,4 @@
 <a href="assets/poses/21-门后探头.png"><img src="assets/poses/21-门后探头.png" height="98" alt="门后探头"></a>
 <a href="assets/motion/加载中.webp"><img src="assets/motion/加载中.webp" height="98" alt="加载中动图"></a>
 
-周报用 [数据汇报](assets/poses/02-数据汇报.png)，活动预告用 [挥旗出发](assets/poses/07-挥旗出发.png)，揭晓嘉宾用 [门后探头](assets/poses/21-门后探头.png)。等页面加载时，可以放 [透明循环动图](assets/motion/加载中.webp)。
-
-自有素材和代码均[保留全部权利](LICENSE)，不对外授权。
+周报用 [数据汇报](assets/poses/02-数据汇报.png)，团队动员用 [挥旗出发](assets/poses/07-挥旗出发.png)，内部分享揭晓答案时用 [门后探头](assets/poses/21-门后探头.png)。等页面加载时，可以放 [透明循环动图](assets/motion/加载中.webp)。

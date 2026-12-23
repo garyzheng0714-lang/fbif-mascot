@@ -1,13 +1,13 @@
 {
   "name": "fbif-mascot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "license": "UNLICENSED",
   "description": "FBIF i 人的矢量角色、分层素材和表情",
   "type": "module",
   "scripts": {
     "build": "tsc && node dist/tools/export.js",
-    "test": "tsc && node --test dist/tools/*.test.js",
+    "test": "npm run bundle && node --test dist/tools/*.test.js",
     "bundle": "tsc && node dist/tools/bundle.js"
   },
   "dependencies": {
