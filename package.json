@@ -1,0 +1,31 @@
+{
+  "name": "fbif-mascot",
+  "version": "1.0.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "description": "FBIF i 人的矢量角色、分层素材和表情",
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node dist/tools/export.js",
+    "test": "tsc && node --test dist/tools/*.test.js",
+    "bundle": "tsc && node dist/tools/bundle.js"
+  },
+  "dependencies": {
+    "motion": "^14.0.0",
+    "react": "^19.2.8"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^22.0.0",
+    "@types/pngjs": "6.0.5",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "fflate": "0.8.2",
+    "pngjs": "7.0.0",
+    "react-dom": "^19.2.8",
+    "typescript": "~6.0.2"
+  },
+  "overrides": {
+    "csstype": "3.2.2"
+  }
+}
