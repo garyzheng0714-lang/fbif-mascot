@@ -1,6 +1,8 @@
 # FBIF i 人素材库
 
-**仅限 FBIF 内部人员。使用前须获得 FBIF 明确授权，禁止商用和转授权。** 能访问仓库或下载文件不代表已获授权。请勿向未获授权者转发。
+任何人都可以在 GitHub 上查看、展示内容，也可以通过 Fork 在站内保留副本。
+
+**只有事先获得 FBIF 明确授权的内部人员才能在项目中使用素材和代码。禁止商用和转授权。** 下载或 Fork 不代表获得使用授权。
 
 <a href="assets/characters/02-收到.png"><img src="gallery/thumbs/02-收到.png" width="22%" alt="敬礼，收到"></a>
 <a href="assets/characters/07-稍等.png"><img src="gallery/thumbs/07-稍等.png" width="22%" alt="拿着沙漏，稍等"></a>
