@@ -12,12 +12,38 @@ function files(dir: string) {
   return readdirSync('assets/' + dir).filter(f => !f.startsWith('.')).sort();
 }
 
-test('下载包包含仓库当前的完整使用许可和说明', () => {
+test('下载包的六类素材、使用许可和说明与源文件逐项一致', () => {
+  const folders = new Map([
+    ['01 无字近景/', 'characters'], ['02 飞书表情/', 'stickers'],
+    ['03 经典插画/', 'poses'], ['04 分层角色/', 'vectors'],
+    ['05 知识库封面/', 'covers'], ['06 动图/', 'motion'],
+  ]);
+  const assets = new Map<string, string>();
+  for (const [prefix, dir] of folders) {
+    for (const name of files(dir)) {
+      if (['.png', '.jpg', '.svg', '.webp'].some(ext => name.endsWith(ext))) {
+        assets.set(prefix + name, join('assets', dir, name));
+      }
+    }
+  }
+  const expected = new Set(['使用许可.txt', '使用说明.txt', ...assets.keys()]);
+  const seen = new Set<string>();
   const zip = unzipSync(readFileSync('dist/fbif-mascot.zip'), {
-    filter: file => file.name.endsWith('.txt'),
+    filter({ name, originalSize }) {
+      // 解压结果按名称取值，等到遍历结果时同名条目可能已被覆盖。
+      assert.ok(!seen.has(name), '下载包存在重名条目');
+      seen.add(name);
+      if (folders.has(name) && originalSize === 0) return false;
+      assert.ok(expected.delete(name), '下载包包含意外条目');
+      return true;
+    },
   });
+  assert.equal(expected.size, 0, '下载包缺少文件');
   assert.ok(readFileSync('LICENSE').equals(zip['使用许可.txt']), '使用许可缺失或过期');
   assert.ok(readFileSync('使用说明.md').equals(zip['使用说明.txt']), '使用说明缺失或过期');
+  for (const [name, path] of assets) {
+    assert.ok(readFileSync(path).equals(zip[name]), '下载包素材内容与源文件不一致');
+  }
 });
 
 test('无字图和飞书版同名，近景保留大图，飞书版符合这套表情的上传规格', () => {

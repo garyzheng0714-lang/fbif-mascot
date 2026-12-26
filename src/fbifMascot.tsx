@@ -67,8 +67,8 @@ function resolve({ mood = 'smile', ...over }: Face): Expression {
 
 /** 传了 look / turn 就写成 svg 根上的变量（截到单位圆里），没传留给外层；身子弯的时候头会伸出 viewBox，所以不裁边 */
 function gazeVars(look: Look | undefined, turn: Look | undefined, style: CSSProperties | undefined): CSSProperties {
-  const l = look && shift(look, 1);
-  const t = turn && shift(turn, 1);
+  const l = look && clampToUnitCircle(look);
+  const t = turn && clampToUnitCircle(turn);
   return {
     overflow: 'visible',
     ...(l && { '--fbif-look-x': l.x, '--fbif-look-y': l.y }),
@@ -85,11 +85,10 @@ function follow(kind: 'look' | 'turn', rx: number, ry: number, ms: number): CSSP
   };
 }
 
-/** 方向截到长度不超过 1，再乘上能挪的距离 */
-function shift(look: Look, reach: number) {
+function clampToUnitCircle(look: Look) {
   const len = Math.hypot(look.x, look.y);
   const k = len > 1 ? 1 / len : 1;
-  return { x: look.x * k * reach, y: look.y * k * reach };
+  return { x: look.x * k, y: look.y * k };
 }
 
 /** Motion 给 SVG 元素做变换时默认以自身外框中心为轴；要以 viewBox 里的某一点为轴，换成 view-box 再给坐标 */
