@@ -48,7 +48,7 @@ test('下载包的六类素材、使用许可和说明与源文件逐项一致',
 
 test('无字图和飞书版同名，近景保留大图，飞书版符合这套表情的上传规格', () => {
   const names = files('characters');
-  assert.equal(names.length, 24);
+  assert.equal(names.length, 34);
   assert.deepEqual(names, files('stickers'));
   for (const [i, name] of names.entries()) {
     assert.equal(parseInt(name), i + 1);

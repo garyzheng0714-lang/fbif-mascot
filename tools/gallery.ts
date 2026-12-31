@@ -39,7 +39,7 @@ export function* gallery() {
     const reply = '../assets/stickers/' + file;
     return `${image('thumbs/' + file, name, 84, face)}<br>[${name} · 无字](${face})<br>[${'![' + name + '](' + reply + ')'}](${reply})`;
   });
-  const sections = [['日常回复', 0, 6], ['交流与鼓励', 6, 14], ['群聊趣图', 14, 24]] as const;
+  const sections = [['日常回复', 0, 6], ['交流与鼓励', 6, 14], ['群聊趣图', 14, 24], ['羊年限定', 24, 34]] as const;
   const replies = sections.map(([heading, start, end]) =>
     `## ${heading}\n\n${grid(panels.slice(start, end), 2)}`).join('\n\n');
   yield { path: 'gallery/表情.md', data: `# 无字角色和飞书表情
